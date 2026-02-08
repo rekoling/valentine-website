@@ -1,0 +1,143 @@
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  text-align: center;
+  color: #fff;
+}
+
+/* BIKIN TENGAH BENERAN + JARAK LEBIH NYAMAN */
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px; /* sebelumnya 20px → terlalu jauh */
+}
+
+/* JUDUL */
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 32px;
+  margin: 0; /* hilangkan jarak default */
+}
+
+/* TEKS */
+p {
+  font-size: 26px;      /* sedikit diperkecil biar balance */
+  font-weight: 800;
+  margin: 4px 0 8px;   /* rapih & nyaman */
+}
+
+/* BUTTON */
+.buttons {
+  margin-top: 6px;
+}
+
+button {
+  padding: 14px 28px;
+  margin: 0 8px;
+  font-size: 20px;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#yesBtn {
+  background: #ff385c;
+  color: white;
+}
+
+#noBtn {
+  background: #ffffff;
+  color: #ff385c;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* PESAN */
+#message {
+  margin-top: 14px;
+  font-size: 24px;
+  font-family: 'Pacifico', cursive;
+}
+
+.love-img {
+  width: 180px;
+  margin-top: -18px;   /* naikin GIF dikit */
+  margin-bottom: 6px;
+}
+
+.flowers {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.flower {
+  position: absolute;
+  top: -50px;
+  font-size: 24px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 24px 20px;
+  border-radius: 20px;
+  text-align: center;
+  width: 280px;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* GIF DI MODAL */
+.modal-gif {
+  width: 160px;
+  margin-bottom: 12px;
+}
+
+/* TEKS MODAL */
+.modal-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ff4d6d;
+  line-height: 1.4;
+}
